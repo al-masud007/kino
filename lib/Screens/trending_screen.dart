@@ -116,23 +116,34 @@ class _TrendingScreenState extends State<TrendingScreen> {
                                     ],
                                   ),
                                   const SizedBox(height: 10),
-                                  Container(
-                                    height: 4,
-                                    width: 24,
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFFFFC107),
-                                      borderRadius: BorderRadius.circular(2),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  const CircleAvatar(
-                                    radius: 2.5,
-                                    backgroundColor: Colors.white38,
-                                  ),
-                                  const SizedBox(width: 6),
-                                  const CircleAvatar(
-                                    radius: 2.5,
-                                    backgroundColor: Colors.white38,
+                                  Row(
+                                    children: [
+                                      Container(
+                                        height: 4,
+                                        width: 24,
+                                        decoration: BoxDecoration(
+                                          color: const Color(0xFFFFC107),
+                                          borderRadius: BorderRadius.circular(
+                                            2,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      const CircleAvatar(
+                                        radius: 2.5,
+                                        backgroundColor: Colors.white54,
+                                      ),
+                                      const SizedBox(width: 6),
+                                      const CircleAvatar(
+                                        radius: 2.5,
+                                        backgroundColor: Colors.white54,
+                                      ),
+                                      const SizedBox(width: 6),
+                                      const CircleAvatar(
+                                        radius: 2.5,
+                                        backgroundColor: Colors.white54,
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
@@ -165,6 +176,31 @@ class _TrendingScreenState extends State<TrendingScreen> {
                         ),
                       ],
                     ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: EdgeInsetsGeometry.symmetric(
+                horizontal: 20,
+                vertical: 12,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Trending Movies',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  // SizedBox(width: 20),
+                  Row(
+                    children: [
+                      Icon(Icons.filter, color: Colors.white, size: 20),
+                    ],
                   ),
                 ],
               ),
