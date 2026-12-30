@@ -31,11 +31,21 @@ class _TrendingScreenState extends State<TrendingScreen> {
                         margin: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(16),
+                          color: const Color(0xFF1A1B20),
                         ),
-
-                        child: SvgPicture.asset(
-                          'lib/assets/images/Vector.svg',
-                          fit: BoxFit.contain,
+                        clipBehavior: Clip.antiAlias,
+                        child: Image.asset(
+                          'lib/assets/images/image.jpg',
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return const Center(
+                              child: Icon(
+                                Icons.broken_image_outlined,
+                                color: Colors.white54,
+                                size: 48,
+                              ),
+                            );
+                          },
                         ),
                       );
                     },
@@ -58,6 +68,57 @@ class _TrendingScreenState extends State<TrendingScreen> {
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    height: 16,
+                    width: 129,
+                    bottom: 120,
+                    left: 20,
+                    child: Text(
+                      '#1/Trending Movies',
+                      style: TextStyle(
+                        color: Color(0xFFFFC107),
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+
+                  Positioned(
+                    bottom: 80,
+                    left: 20,
+                    child: Text(
+                      'DARK KNIGHT',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+
+                  Positioned(
+                    bottom: 60,
+                    left: 20,
+                    child: Row(
+                      children: [
+                        Icon(Icons.star, color: Color(0xFFFFC107), size: 20),
+                        SizedBox(width: 4),
+                        Text(
+                          '8.9',
+                          style: TextStyle(color: Colors.white, fontSize: 14),
+                        ),
+                        SizedBox(width: 8),
+                        Text(
+                          '2024 • Sci-Fi • 2h 47m',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
