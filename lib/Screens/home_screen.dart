@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:kino/widget/trending_banner.dart';
 
-class TrendingScreen extends StatefulWidget {
-  const TrendingScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
 
   @override
-  State<TrendingScreen> createState() => _TrendingScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _TrendingScreenState extends State<TrendingScreen> {
+class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -80,6 +79,13 @@ class _TrendingScreenState extends State<TrendingScreen> {
                   );
                 },
               ),
+            ),
+            TrendingBanner(
+              bannerImages: [
+                'lib/assets/images/image.jpg',
+                'lib/assets/images/image.jpg',
+                'lib/assets/images/image.jpg',
+              ],
             ),
             BottomNavigationBar(
               backgroundColor: const Color(0xFF1A1B20),
