@@ -23,6 +23,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 'lib/assets/images/image.jpg',
                 'lib/assets/images/image.jpg',
               ],
+              trendingMovieTitle: 'Dark Knight',
+              trendingName: 'Trending Now',
+              rating: '8.9',
+              releaseYear: '2024',
+              category: 'Sci-Fi',
+              movieDuration: '2h 47m',
             ),
             Padding(
               padding: EdgeInsetsGeometry.symmetric(
@@ -80,13 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
               ),
             ),
-            TrendingBanner(
-              bannerImages: [
-                'lib/assets/images/image.jpg',
-                'lib/assets/images/image.jpg',
-                'lib/assets/images/image.jpg',
-              ],
-            ),
+
             BottomNavigationBar(
               backgroundColor: const Color(0xFF1A1B20),
               selectedItemColor: const Color(0xFFFFC107),

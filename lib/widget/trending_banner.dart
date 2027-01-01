@@ -2,9 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class TrendingBanner extends StatelessWidget {
-  const TrendingBanner({super.key, required this.bannerImages});
+  const TrendingBanner({
+    super.key,
+    required this.bannerImages,
+    required this.trendingMovieTitle,
+    required this.trendingName,
+    required this.rating,
+    required this.releaseYear,
+    required this.category,
+    required this.movieDuration,
+  });
 
   final List<String> bannerImages;
+  final String trendingMovieTitle;
+  final String trendingName;
+  final String rating;
+  final String releaseYear;
+  final String category;
+  final String movieDuration;
 
   @override
   Widget build(BuildContext context) {
@@ -75,8 +90,8 @@ class TrendingBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                  '#1 / Trending Movies',
+                Text(
+                  trendingName,
                   style: TextStyle(
                     color: Color(0xFFFFC107),
                     fontSize: 12,
@@ -84,8 +99,8 @@ class TrendingBanner extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
-                const Text(
-                  'DARK KNIGHT',
+                Text(
+                  trendingMovieTitle,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 24,
@@ -94,16 +109,16 @@ class TrendingBanner extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Row(
-                  children: const [
+                  children: [
                     Icon(Icons.star, color: Color(0xFFFFC107), size: 20),
                     SizedBox(width: 4),
                     Text(
-                      '8.9',
+                      rating,
                       style: TextStyle(color: Colors.white, fontSize: 14),
                     ),
                     SizedBox(width: 8),
                     Text(
-                      '2024 • Sci-Fi • 2h 47m',
+                      '$releaseYear • $category • $movieDuration',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 14,
