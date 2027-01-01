@@ -29,7 +29,7 @@ class TrendingBanner extends StatelessWidget {
       child: Stack(
         children: [
           PageView.builder(
-            itemCount: 3,
+            itemCount: bannerImages.length,
             itemBuilder: (context, index) {
               return Container(
                 height: 460,
