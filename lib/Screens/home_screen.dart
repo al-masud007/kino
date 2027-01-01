@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kino/widget/trending_list.dart';
 import 'package:kino/widget/trending_banner.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -55,37 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            SizedBox(
-              height: 200,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: 10,
-                itemBuilder: (context, index) {
-                  return Container(
-                    width: 140,
-                    margin: const EdgeInsets.symmetric(horizontal: 8),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      color: const Color(0xFF1A1B20),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: Image.asset(
-                      'lib/assets/images/image.jpg',
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return const Center(
-                          child: Icon(
-                            Icons.broken_image_outlined,
-                            color: Colors.white54,
-                            size: 48,
-                          ),
-                        );
-                      },
-                    ),
-                  );
-                },
-              ),
-            ),
+            TrendingList(trendingMovieImages: ['lib/assets/images/image.jpg']),
 
             BottomNavigationBar(
               backgroundColor: const Color(0xFF1A1B20),
