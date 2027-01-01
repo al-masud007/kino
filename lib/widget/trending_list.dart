@@ -11,7 +11,7 @@ class TrendingList extends StatelessWidget {
       height: 200,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        itemCount: 10,
+        itemCount: trendingMovieImages.length,
         itemBuilder: (context, index) {
           return Container(
             width: 140,

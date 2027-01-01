@@ -56,7 +56,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
-            TrendingList(trendingMovieImages: ['lib/assets/images/image.jpg']),
+            TrendingList(
+              trendingMovieImages: [
+                'lib/assets/images/image.jpg',
+                'lib/assets/images/image.jpg',
+              ],
+            ),
 
             BottomNavigationBar(
               backgroundColor: const Color(0xFF1A1B20),
@@ -64,17 +69,10 @@ class _HomeScreenState extends State<HomeScreen> {
               unselectedItemColor: Colors.white54,
               items: const [
                 BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.trending_up),
-                  label: 'Trending',
-                ),
+
                 BottomNavigationBarItem(
                   icon: Icon(Icons.search),
                   label: 'Search',
-                ),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.person),
-                  label: 'Profile',
                 ),
               ],
             ),
