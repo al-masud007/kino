@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:kino/widget/trending_banner.dart';
 
 class TrendingScreen extends StatefulWidget {
   const TrendingScreen({super.key});
@@ -17,168 +18,12 @@ class _TrendingScreenState extends State<TrendingScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              height: 460,
-              width: double.infinity,
-              child: Stack(
-                children: [
-                  PageView.builder(
-                    itemCount: 3,
-                    itemBuilder: (context, index) {
-                      return Container(
-                        height: 460,
-                        width: double.infinity,
-                        margin: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          color: const Color(0xFF1A1B20),
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Image.asset(
-                              'lib/assets/images/image.jpg',
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return const Center(
-                                  child: Icon(
-                                    Icons.broken_image_outlined,
-                                    color: Colors.white54,
-                                    size: 48,
-                                  ),
-                                );
-                              },
-                            ),
-                            const DecoratedBox(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [
-                                    Color(0x000D0E12),
-                                    Color(0xCC0D0E12),
-                                  ],
-                                  stops: [0.45, 1],
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              left: 16,
-                              right: 16,
-                              bottom: 18,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Text(
-                                    '#1 / Trending Movies',
-                                    style: TextStyle(
-                                      color: Color(0xFFFFC107),
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 6),
-                                  const Text(
-                                    'DARK KNIGHT',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 6),
-                                  Row(
-                                    children: const [
-                                      Icon(
-                                        Icons.star,
-                                        color: Color(0xFFFFC107),
-                                        size: 20,
-                                      ),
-                                      SizedBox(width: 4),
-                                      Text(
-                                        '8.9',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 14,
-                                        ),
-                                      ),
-                                      SizedBox(width: 8),
-                                      Text(
-                                        '2024 • Sci-Fi • 2h 47m',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Row(
-                                    children: [
-                                      Container(
-                                        height: 4,
-                                        width: 24,
-                                        decoration: BoxDecoration(
-                                          color: const Color(0xFFFFC107),
-                                          borderRadius: BorderRadius.circular(
-                                            2,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 6),
-                                      const CircleAvatar(
-                                        radius: 2.5,
-                                        backgroundColor: Colors.white54,
-                                      ),
-                                      const SizedBox(width: 6),
-                                      const CircleAvatar(
-                                        radius: 2.5,
-                                        backgroundColor: Colors.white54,
-                                      ),
-                                      const SizedBox(width: 6),
-                                      const CircleAvatar(
-                                        radius: 2.5,
-                                        backgroundColor: Colors.white54,
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                  Positioned(
-                    top: 40,
-                    left: 20,
-                    right: 20,
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(
-                          'lib/assets/images/Vector.svg',
-                          height: 24,
-                          width: 24,
-                          fit: BoxFit.contain,
-                        ),
-                        const SizedBox(width: 8),
-                        const Text(
-                          'KINO',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+            TrendingBanner(
+              bannerImages: [
+                'lib/assets/images/image.jpg',
+                'lib/assets/images/image.jpg',
+                'lib/assets/images/image.jpg',
+              ],
             ),
             Padding(
               padding: EdgeInsetsGeometry.symmetric(
@@ -235,6 +80,26 @@ class _TrendingScreenState extends State<TrendingScreen> {
                   );
                 },
               ),
+            ),
+            BottomNavigationBar(
+              backgroundColor: const Color(0xFF1A1B20),
+              selectedItemColor: const Color(0xFFFFC107),
+              unselectedItemColor: Colors.white54,
+              items: const [
+                BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.trending_up),
+                  label: 'Trending',
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.search),
+                  label: 'Search',
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.person),
+                  label: 'Profile',
+                ),
+              ],
             ),
           ],
         ),
